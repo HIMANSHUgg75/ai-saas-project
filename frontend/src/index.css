@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #F8F9FA;
+    color: #121212;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "ss01", "ss02";
+}
+
+code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* selection */
+::selection { background: #FFD60A; color: #121212; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #F8F9FA; }
+::-webkit-scrollbar-thumb { background: #121212; border: 2px solid #F8F9FA; }
+::-webkit-scrollbar-thumb:hover { background: #0D47A1; }
+
+@layer base {
+    :root {
+        --background: 0 0% 97.6%;
+        --foreground: 0 0% 7%;
+        --card: 0 0% 100%;
+        --card-foreground: 0 0% 7%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 7%;
+        --primary: 0 0% 7%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 0 0% 96.1%;
+        --secondary-foreground: 0 0% 7%;
+        --muted: 0 0% 94%;
+        --muted-foreground: 0 0% 35%;
+        --accent: 217 91% 35%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 70% 47%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 0 0% 80%;
+        --input: 0 0% 80%;
+        --ring: 0 0% 7%;
+        --radius: 0rem;
+    }
+}
+
+@layer base {
+    * { @apply border-border; }
+    body { @apply bg-background text-foreground; }
+}

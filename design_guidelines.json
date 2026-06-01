@@ -1,0 +1,158 @@
+{
+  "theme": "light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "vibe": "Boring, functional, engineering-focused, utilitarian, Datadog/Grafana aesthetic, data-dense.",
+  "colors": {
+    "background": {
+      "default": "#F8F9FA",
+      "paper": "#FFFFFF",
+      "muted": "#E9ECEF"
+    },
+    "text": {
+      "primary": "#121212",
+      "secondary": "#495057",
+      "mono": "#343A40"
+    },
+    "brand": {
+      "primary": "#0D47A1",
+      "secondary": "#424242",
+      "accent": "#000000"
+    },
+    "status": {
+      "up": "#198754",
+      "down": "#DC3545",
+      "degraded": "#FFC107",
+      "info": "#0DCAF0"
+    },
+    "diagram_nodes": {
+      "api_gateway": "#0D47A1",
+      "auth": "#424242",
+      "accounts": "#198754",
+      "transactions": "#0DCAF0",
+      "ledger": "#6C757D",
+      "fraud": "#DC3545",
+      "notifications": "#FFC107",
+      "cache": "#D63384",
+      "queue": "#FD7E14",
+      "db": "#20C997"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "IBM Plex Sans, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-3xl font-bold tracking-tight",
+      "h2": "text-2xl font-semibold tracking-tight",
+      "h3": "text-xl font-medium tracking-tight",
+      "h4": "text-lg font-medium",
+      "body": "text-sm leading-relaxed",
+      "mono_sm": "text-xs font-mono tracking-tight",
+      "mono_base": "text-sm font-mono tracking-tight"
+    }
+  },
+  "layout_spacing": {
+    "container": "max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8",
+    "grid_system": "grid-cols-1 md:grid-cols-12 gap-4",
+    "card_padding": "p-4 md:p-6",
+    "section_gap": "gap-8",
+    "surface_style": "border border-gray-300 bg-white shadow-none rounded-none"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-black text-white rounded-none border border-black hover:bg-gray-800 transition-colors px-4 py-2 text-sm font-medium",
+      "secondary": "bg-white text-black rounded-none border border-black hover:bg-gray-100 transition-colors px-4 py-2 text-sm font-medium",
+      "danger": "bg-red-600 text-white rounded-none border border-red-700 hover:bg-red-700 px-4 py-2 text-sm"
+    },
+    "cards": {
+      "base": "border border-gray-300 bg-white rounded-none shadow-none",
+      "header": "border-b border-gray-200 px-4 py-3 bg-gray-50 text-sm font-bold uppercase tracking-wider"
+    },
+    "tables": {
+      "base": "w-full text-left border-collapse text-sm",
+      "header": "bg-gray-100 border-b-2 border-gray-300 text-gray-700 font-bold font-mono",
+      "cell": "border-b border-gray-200 p-2 font-mono text-gray-600"
+    },
+    "diagram": {
+      "canvas": "relative w-full h-[600px] border-2 border-black bg-[#F8F9FA] overflow-hidden",
+      "node": "absolute border-2 border-black bg-white px-4 py-2 text-center shadow-[4px_4px_0px_rgba(0,0,0,1)] z-10 font-mono text-sm",
+      "edge": "absolute border-t-2 border-dashed border-gray-400 z-0",
+      "packet": "absolute w-3 h-3 rounded-full z-20 transition-all duration-700 ease-linear"
+    },
+    "event_log": {
+      "container": "h-64 overflow-y-auto border border-gray-300 bg-black text-green-400 p-4 font-mono text-xs",
+      "entry": "mb-1 border-b border-gray-800 pb-1"
+    }
+  },
+  "motion_and_interactions": {
+    "packet_flow": {
+      "description": "CSS translation or SVG animateMotion simulating a packet moving from Node A to Node B.",
+      "duration": "700ms - 1500ms linear",
+      "styles": "Glowing circle matching the destination service's color. Box-shadow: 0 0 8px currentColor."
+    },
+    "circuit_breaker": {
+      "closed": "Solid green 2px border on the connection.",
+      "open": "Dashed red border, showing packet stopping and returning 503 error.",
+      "half_open": "Dashed yellow border, allowing 1 packet through slowly."
+    },
+    "hover_states": "Hard background shifts (e.g., hover:bg-gray-200), no soft scales or shadow expansions."
+  },
+  "pages": [
+    {
+      "name": "Dashboard (Architecture Canvas)",
+      "layout": "12-column grid. Canvas spans col-span-12 lg:col-span-8. Service Health Panel spans col-span-12 lg:col-span-4.",
+      "features": [
+        "Live SVG/CSS animated system diagram.",
+        "Toggle buttons on each node to manually fail services (Simulate Downtime)."
+      ]
+    },
+    {
+      "name": "Banking Operations Terminal",
+      "layout": "Grid layout mimicking an admin portal.",
+      "features": [
+        "Form: Create Account (triggers 'Auth -> API Gateway -> Accounts -> DB' flow).",
+        "Form: Transfer Funds (triggers complex Saga flow across multiple nodes).",
+        "Data Table: Live Transaction Ledger."
+      ]
+    },
+    {
+      "name": "System Health & Logs",
+      "layout": "Split pane: Top is Service Health metrics, Bottom is Event Bus terminal.",
+      "features": [
+        "Health metrics: Uptime, RPS, Latency (simulated).",
+        "Event Log Terminal: Auto-scrolling black box with monospace green text showing Kafka/RabbitMQ events."
+      ]
+    },
+    {
+      "name": "Concepts Library",
+      "layout": "Masonry or strict grid of definition cards.",
+      "features": [
+        "Cards explaining: CQRS, Saga Pattern, Circuit Breaker, Idempotency.",
+        "Interactive 'Demo' button on each card that shifts the main diagram to highlight this exact pattern."
+      ]
+    }
+  ],
+  "accessibility_and_testing": {
+    "contrast": "Strict APCA/WCAG AAA compliance due to high-contrast monochrome base.",
+    "testing_ids": {
+      "diagram_node": "data-testid='diagram-node-{service_name}'",
+      "action_button": "data-testid='action-{action_name}'",
+      "health_status": "data-testid='health-status-{service_name}'",
+      "event_log_entry": "data-testid='event-log-entry'"
+    }
+  },
+  "assets": {
+    "icons": "lucide-react (using strict geometric icons like Server, Database, Activity, Terminal)",
+    "images": []
+  },
+  "instructions_to_main_agent": [
+    "Implement the architecture diagram using purely HTML/CSS absolute positioning or a simple SVG canvas overlaid on HTML.",
+    "Do NOT use a heavy charting library if simple CSS/SVG suffices for a 10-node diagram.",
+    "Simulate backend delays in the frontend purely for visual effect (so packets take 1-2 seconds to travel and the user can see them).",
+    "Enforce brutalist spacing (rounded-none, sharp 1px borders everywhere).",
+    "Use JetBrains Mono for all code, logs, and technical metrics.",
+    "No gradients, no soft shadows. Use hard dropshadows like `shadow-[4px_4px_0px_#000]`."
+  ]
+}

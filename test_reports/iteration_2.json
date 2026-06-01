@@ -1,0 +1,39 @@
+{
+  "summary": "Iteration 2 — backend-only testing of the new WebSocket push channel and MongoDB sharding/replica-set visualisation, PLUS regression of the iteration-1 suite. 30/30 pytest tests pass (22 regression + 8 new). New tests cover: GET /api/system/db_cluster (no-auth, 3 shards × 1 primary + 2 replicas with reads/writes counters), write-routes-to-primary, read-routes-to-replica (round-robin), md5-shard-determinism, WS connect + snapshot greeting, WS disconnect (closed socket raises ConnectionClosed on subsequent recv), WS receives type:trace + type:event + type:db after an HTTP request, and a dedicated POST /api/transactions/transfer triggers a trace broadcast over WS that mentions ledger/queue/transfer.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_architect_bank.py",
+    "/app/backend/tests/test_ws_and_db_cluster.py",
+    "/app/test_reports/pytest/pytest_results.xml",
+    "/app/test_reports/pytest/pytest_ws_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "core/ws_manager.WSManager.fanout() uses asyncio.get_event_loop() which is deprecated in Python 3.12+ when called outside a running loop. Prefer asyncio.get_running_loop() with a try/except and a sentinel — current code works under uvicorn but will warn on newer Python. Note: backend currently runs on Python 3.11.15 so this is forward-looking only.",
+    "WSManager.broadcast iterates over a snapshot list and awaits send_json sequentially. For >50 clients this becomes O(n) latency-blocking the request that triggered the fanout. Consider asyncio.gather(*[c.send_json(m) for c in clients], return_exceptions=True) for parallel fan-out.",
+    "core/db_cluster.DBCluster.record_op is called from sync repo code paths via ws_manager.fanout() which silently swallows ALL exceptions (Exception). If WS fanout starts failing for a real reason (e.g. typed-payload validation) it will be invisible. Log at debug instead of bare pass.",
+    "DBCluster._rr round-robin increments BOTH in route() lookup and is mutated even when the route is just queried (e.g. for a non-read op). Current call sites only pass op in ('read','write') so OK today, but a future caller passing op='delete' would also rotate the replica RR. Restrict mutation to op=='read'.",
+    "core/event_bus.publish() uses asyncio.gather(...) WITHOUT awaiting it — handlers fire as detached tasks, which is intentional (fan-out), but it should be wrapped in asyncio.ensure_future() / asyncio.create_task() so the coroutine is actually scheduled. The current code creates a coroutine object that is never awaited — RuntimeWarning may appear; in practice gather() returns a Future that IS scheduled, so this is correct but stylistically confusing. Add a comment.",
+    "GET /api/system/db_cluster correctly skips auth — fine for observability — but it also discloses node IDs and per-node counters. Acceptable for the learning app; document if this ever ships to a multi-tenant environment.",
+    "server.ws_stream uses ws.receive_text() in a while loop to keep the connection alive. If a client sends binary frames it raises, falls through to the bare-except, and the connection is closed without logging. Add a debug log for visibility.",
+    "Trace fanout happens inside _emit_trace BEFORE the HTTP response is returned, so the WS subscribers see the trace ~slightly~ before the HTTP caller. Acceptable for the dashboard but worth noting if anyone uses WS receipt as a synchronisation barrier."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_ws_and_db_cluster.py (created — 8 tests)"
+  ],
+  "success_rate": {"backend": "100% (30/30)", "frontend": "N/A (backend-only test run requested)"},
+  "test_credentials": "admin@bank.io/admin123, user@bank.io/user123 — verified working.",
+  "seed_data_creation": "Tests create a small number of accounts and transfers via the existing user (user@bank.io). No cleanup performed — values are small and ephemeral on this learning-platform DB.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "WS URL is derived by replacing https->wss on REACT_APP_BACKEND_URL. The `websockets` python library (v16.0) handles wss automatically. On connect, the server sends ONE {type:'snapshot', events:[...]} — drain it before listening for trace/event/db broadcasts. Trace fanout happens synchronously inside the HTTP request via loop.create_task, so a small (~50-100ms) delay between starting the HTTP call and reading WS is enough. The read-routing test only asserts replica reads increased; it does NOT assert primary reads are 0 because the gateway may fetch-by-id on the primary during write paths (this is documented in the test as informational).",
+  "rca of the issue": "No bugs encountered. All previously-passing tests still pass; all new WS + db_cluster behaviour matches the spec."
+}
