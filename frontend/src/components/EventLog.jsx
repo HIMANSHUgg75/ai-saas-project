@@ -1,7 +1,8 @@
+// https://chatgpt.com/c/6a2a5acf-fea4-83aa-887a-96ee93f0bcbc
 import React, { useEffect, useRef, useState } from "react";
 import api from "@/lib/api";
 import { getStream } from "@/lib/ws";
-
+// https://claude.ai/chat/d7213fe2-570e-4997-9332-d8a1612d69d4
 export default function EventLog() {
   const [events, setEvents] = useState([]);
   const [connected, setConnected] = useState(false);
@@ -63,3 +64,4 @@ export default function EventLog() {
     </div>
   );
 }
+

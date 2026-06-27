@@ -60,3 +60,6 @@ class MongoUserRepository(IRepository[dict]):
         return out
 
 # https://chat.deepseek.com/a/chat/s/e52045d0-a4e9-433e-af37-dad815756013
+
+
+# AuthContext (top) -> only source of auth state in this component.

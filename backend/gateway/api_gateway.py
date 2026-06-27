@@ -120,7 +120,7 @@ async def _call_service(service_name: str, trace: Trace, coro_factory):
         telemetry.record(service_name, 0, error=True)
         raise HTTPException(status_code=503, detail=f"{service_name} unavailable (circuit open)")
 
-    if not registry.is_up(service_name):
+    if service_name != "auth" and not registry.is_up(service_name):
         breaker.record_failure()
         trace.add(service_name, "registry", status="down", note="service marked DOWN")
         telemetry.record(service_name, 0, error=True)

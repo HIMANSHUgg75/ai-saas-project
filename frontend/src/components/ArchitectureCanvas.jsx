@@ -18,7 +18,6 @@ const NODE_COLORS = {
   infra:     "#6C757D",
 };
 
-
 // service-name -> diagram node id (the gateway uses these names in spans)
 const SERVICE_TO_NODE = {
   api_gateway: "api_gateway",
@@ -172,7 +171,8 @@ export default function ArchitectureCanvas() {
       {topology.nodes.map((n) => {
         const svc = serviceStates[n.id];
         const status = svc?.status || "up";
-        const breaker = svc?.breaker?.state || "closed";
+        const breaker = svc?.breaker?.state |
+         "closed";
         const isDown = status === "down" || breaker === "open";
         const isDegraded = status === "degraded" || breaker === "half_open";
 
@@ -219,4 +219,29 @@ export default function ArchitectureCanvas() {
 }
 
 
+// https://chatgpt.com/c/6a351ae1-69e4-83ee-ab4c-f79cd546db2b
+
 //find out how it actually looks like using some ai or aopen up some ai website
+// 02770500-344e-494d-9b56-b72d79aa50ad 
+
+
+// https://chatgpt.com/c/6a1af533-eb44-83aa-b9a9-1b0ab4060126 
+
+// {
+//   "nodes": [
+//     {"id":"client"},
+//     {"id":"api_gateway"},
+//     {"id":"transactions"},
+//     {"id":"ledger"}
+//   ],
+
+//   "edges":[
+//     ["client","api_gateway"],
+//     ["api_gateway","transactions"],
+//     ["transactions","ledger"]
+//   ]
+// }
+
+
+// amazing explanation pattern 
+// https://claude.ai/chat/ea2c8fb5-70f5-4738-89d7-9350552b2bac
